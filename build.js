@@ -17,8 +17,10 @@ const CONFIG = {
   play: {
     fameup: "https://play.google.com/store/search?q=FameUp%20Influencer%20Life&c=apps",
     messzero: "https://play.google.com/store/search?q=Mess%20Zero%20Tidy%20Triple%20Match&c=apps",
-    faisca: "https://play.google.com/store/search?q=Fa%C3%ADsca&c=apps"
+    faisca: "https://play.google.com/store/apps/details?id=com.arastudiotech.faisca"
   },
+  // Jogos já publicados na Play Store: o botão mostra "Disponível no" em vez de "Em breve no"
+  live: { faisca: true, fameup: false, messzero: false },
   // Vídeo do topo: preencha UM dos dois
   video: { youtube: "", mp4: "" },
   // Vídeo de cada jogo (página do jogo). Vazio = as telas passam sozinhas como um vídeo.
@@ -142,6 +144,9 @@ function jsonld(l, t) {
   }, null, 2).replace(/</g, "\\u003c").split("\n").map((s) => "  " + s).join("\n");
 }
 
+/* Texto pequeno do botão da Play: "Disponível no" se o jogo já foi publicado, senão "Em breve no" */
+const getit = (t, id) => esc(CONFIG.live[id] ? t["games.getnow"] : t["games.getit"]);
+
 function render(l) {
   const t = I18N[l];
   const root = l === DEFAULT ? "" : "../";
@@ -172,6 +177,8 @@ function render(l) {
     year: String(new Date().getFullYear()),
     privacyurl: root + legalSlug("privacy", l), contenturl: root + legalSlug("content", l), termsurl: root + legalSlug("terms", l),
     "play.fameup": esc(CONFIG.play.fameup), "play.faisca": esc(CONFIG.play.faisca), "play.messzero": esc(CONFIG.play.messzero),
+    "getit.fameup": getit(t, "fameup"), "getit.faisca": getit(t, "faisca"), "getit.messzero": getit(t, "messzero"),
+    "getit.any": esc(Object.values(CONFIG.live).some(Boolean) ? t["games.getnow"] : t["games.getit"]),
     "video.youtube": esc(CONFIG.video.youtube), "video.mp4": esc(CONFIG.video.mp4 ? root + CONFIG.video.mp4 : "")
   };
 
@@ -311,7 +318,7 @@ function renderGame(g, l) {
     media: gameMedia(g, l, t, root),
     guide: gameGuide(g, l, t),
     qr: "          " + QR[g.id],
-    play: esc(CONFIG.play[g.id]),
+    play: esc(CONFIG.play[g.id]), getit: getit(t, g.id),
     privacyurl: root + legalSlug("privacy", l), contenturl: root + legalSlug("content", l), termsurl: root + legalSlug("terms", l),
     year: String(new Date().getFullYear())
   };
