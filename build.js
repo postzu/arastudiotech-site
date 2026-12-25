@@ -16,11 +16,11 @@ const CONFIG = {
   // Links reais das páginas na Play Store (troque pelos "details?id=...")
   play: {
     fameup: "https://play.google.com/store/search?q=FameUp%20Influencer%20Life&c=apps",
-    messzero: "https://play.google.com/store/search?q=Mess%20Zero%20Tidy%20Triple%20Match&c=apps",
+    messzero: "https://play.google.com/store/apps/details?id=com.arastudiotech.messzero",
     faisca: "https://play.google.com/store/apps/details?id=com.arastudiotech.faisca"
   },
   // Jogos já publicados na Play Store: o botão mostra "Disponível no" em vez de "Em breve no"
-  live: { faisca: true, fameup: false, messzero: false },
+  live: { faisca: true, fameup: false, messzero: true },
   // Vídeo do topo: preencha UM dos dois
   video: { youtube: "", mp4: "" },
   // Vídeo de cada jogo (página do jogo). Vazio = as telas passam sozinhas como um vídeo.
